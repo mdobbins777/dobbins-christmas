@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dobbins Christmas Eve Lunch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Nunito+Sans:wght@400;700;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, maximal: Christmas Eve on Lincoln Ave with two brand-new babies
+   IDEA Mary Jo's itself, decked out like the most over-lit house on the block, with all of Chicago celebrating around it
+   PICTURE white-brick Mary Jo's at night: green blackletter sign, thousands of bulbs, inflatable Santa on the roof, holiday L train, skyline, Santa's sleigh, a wood-panel wagon hauling a too-big tree, a twin stroller with B and M balloons
+   COLOUR night sky, Christmas red, holly green, gold, blush pink, snow white
+   TYPE DM Serif Display + Nunito Sans, Great Vibes for the names, UnifrakturMaguntia for the bar's sign
+   LAYOUT laptop: title band with date and place, giant scene, marquee, details, twins band, nice list; phone: same order, scene cropped to the bar */
+:root{color-scheme:dark;--green:#0c4430;--green2:#062419;--red:#c8102e;--red2:#8f0b21;--gold:#f3c94f;--gold2:#ffe9a3;--blush:#f7c9d2;--snow:#fffaf3;--muted:#d4e8dc;--night:#071433}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--green);color:var(--snow);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.band{position:relative;padding-block:clamp(32px,5vw,68px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--night);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3vw,40px));padding-bottom:clamp(20px,2.5vw,32px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lead{margin:0 0 8px;font-weight:900;color:var(--gold);font-size:18px}
+h1{margin:0;font:400 clamp(40px,5.4vw,76px)/1.02 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(100deg,var(--snow) 0 40%,var(--gold2) 48%,var(--snow) 56% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.names{display:inline;font:400 1.15em/1 "Great Vibes",cursive;color:var(--blush);-webkit-text-fill-color:var(--blush);letter-spacing:0;text-shadow:0 0 18px rgba(247,201,210,.5)}
+.quick{display:grid;gap:6px;justify-items:start}
+.quick strong{font:400 clamp(28px,3vw,40px)/1.05 "DM Serif Display",Georgia,serif;color:var(--gold2)}
+.quick span{font-size:17px;color:var(--muted)}
+.fig{position:relative;height:clamp(480px,84svh,820px);background:var(--night);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.orn,.tap{cursor:pointer}
+.marquee{position:relative;overflow:hidden;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,var(--snow) 22px 44px);background-size:62.2px 62.2px;padding-block:10px}
+.track{display:flex;width:max-content;background:var(--red2);box-shadow:0 0 0 3px var(--gold)}
+.track span{white-space:nowrap;padding:9px 0;font:900 19px/1 "Nunito Sans",sans-serif;color:var(--gold2)}
+.track i{font-style:normal;color:var(--blush);padding-inline:22px}
+.details .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+h2{margin:0;font:400 clamp(34px,4.2vw,56px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em}
+h2 em{font:400 1.15em/1 "Great Vibes",cursive;color:var(--blush);font-style:normal;letter-spacing:0}
+.sub{margin:16px 0 0;font-size:18px;color:var(--muted);max-width:32em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+button{font:800 17px/1 "Nunito Sans",sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:3px solid var(--gold);background:var(--red);color:var(--snow);cursor:pointer;transition:transform .15s,background .15s}
+button.alt{background:var(--green2)}
+button:hover{background:#e0233f;transform:translateY(-2px) rotate(-1deg)}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+.hint{font-size:15px;color:var(--muted)}
+.frame{position:relative;padding:14px;border-radius:30px;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--snow) 16px 32px);background-size:45.25px 45.25px;box-shadow:0 0 0 3px var(--gold),0 18px 50px rgba(0,0,0,.35)}
+.ticket{position:relative;background:var(--snow);color:#2a1a1c;border-radius:18px;padding:clamp(22px,3vw,32px)}
+.bow{position:absolute;top:-34px;right:22px;width:84px;height:56px}
+.ticket dl{margin:0;display:grid;gap:18px}
+.ticket dt{font-weight:900;color:var(--red);font-size:15px}
+.ticket dd{margin:2px 0 0;font-size:17px}
+.ticket strong{display:block;font:400 28px/1.15 "DM Serif Display",Georgia,serif;color:#1d0f11}
+.all{margin:22px 0 0;padding-top:18px;border-top:2px dashed #e3c9cd}
+.all b{color:var(--red2)}
+.count{display:flex;align-items:baseline;gap:10px;margin:16px 0 0;font-weight:800;color:var(--green)}
+.count b{font:400 44px/1 "DM Serif Display",Georgia,serif;color:var(--red)}
+.twins{background:var(--red2)}
+.twins .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.twinfig{position:relative;height:clamp(340px,38vw,460px)}
+.twinfig svg{position:absolute;inset:0;width:100%;height:100%}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.pairs li{background:rgba(0,0,0,.18);border:2px solid rgba(243,201,79,.5);border-radius:14px;padding:12px 14px;font-weight:700}
+.pairs b{display:block;color:var(--gold2);font:400 22px/1.1 "DM Serif Display",Georgia,serif}
+.nice{background:var(--green2)}
+.nice .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.scroll{position:relative;background:#fbf1d9;color:#3a2412;border-radius:10px;padding:clamp(26px,3vw,40px);box-shadow:0 0 0 8px #e9d3a1,0 20px 50px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+.scroll h3{margin:0 0 14px;font:400 40px/1 "UnifrakturMaguntia",serif;color:var(--red2)}
+.scroll ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.scroll li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed #cdb07a;padding-bottom:8px;font-size:18px}
+.scroll li span:first-child{font:400 26px/1.1 "Great Vibes",cursive}
+.stamp.naughty{color:#1d0f11;border-color:#1d0f11;transform:rotate(5deg)}
+.stamp{font-weight:900;color:var(--red);border:2px solid var(--red);border-radius:6px;padding:0 8px;transform:rotate(-6deg);white-space:nowrap}
+.hat{position:absolute;top:-46px;left:-26px;width:110px;height:80px;transform:rotate(-18deg)}
+.foot{margin:0;text-align:center;padding:40px 16px 56px;font:400 clamp(32px,4.4vw,52px)/1.2 "Great Vibes",cursive;color:var(--gold);background:var(--night)}
+@media(max-width:820px){
+.top .wrap,.details .wrap,.twins .wrap,.nice .wrap{grid-template-columns:minmax(0,1fr)}
+.fig{height:clamp(440px,70svh,600px)}
+.track span{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+h1{animation:shine 5s ease-in-out infinite}
+.track{animation:scroll 30s linear infinite}
+.marquee,.frame{animation:stripes 1.6s linear infinite}
+.lt0{animation:blink 1s steps(2,jump-none) infinite}
+.lt1{animation:blink 1s steps(2,jump-none) infinite -.33s}
+.lt2{animation:blink 1s steps(2,jump-none) infinite -.66s}
+.party .lt0,.party .lt1,.party .lt2{animation-duration:.22s}
+.clouds{animation:drift 60s ease-in-out infinite alternate}
+.star{animation:twinkle 2.2s ease-in-out infinite alternate}
+.red-blink{animation:twinkle .9s steps(2,jump-none) infinite}
+.sleigh{animation:sleigh 24s linear infinite}
+.bob{animation:bob 1.8s ease-in-out infinite alternate}
+.train{animation:train 26s linear infinite}
+.wheel{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.inflate{animation:wobble 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.wave{animation:wave .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:10% 90%}
+.balloon{animation:bob 2.2s ease-in-out infinite alternate}
+.balloon2{animation-delay:-1.1s}
+.squirrel{animation:peek 6s ease-in-out infinite}
+.swing{animation:swing 3.6s ease-in-out infinite alternate;transform-box:view-box}
+.swing2{animation-delay:-1.8s}
+.spin{animation:spinOnce .9s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 50%}
+.stork{animation:stork 16s linear infinite}
+.wing{animation:flap .55s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:15% 95%}
+.onesie{animation:sway 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.onesie:nth-child(even){animation-delay:-1.2s}
+.bow{animation:wiggle 2.4s ease-in-out infinite}
+.count b{animation:pulse 1.2s ease-in-out infinite alternate}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes stripes{to{background-position:45.25px 0}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes twinkle{from{opacity:1}to{opacity:.2}}
+@keyframes sleigh{from{transform:translateX(-520px)}to{transform:translateX(2100px)}}
+@keyframes bob{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+@keyframes train{from{transform:translateX(-1000px)}to{transform:translateX(1700px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinOnce{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes wobble{from{transform:rotate(-4deg) scaleY(.97)}to{transform:rotate(4deg) scaleY(1.02)}}
+@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
+@keyframes peek{0%,40%,100%{transform:translateY(30px)}50%,85%{transform:translateY(0)}}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes stork{from{transform:translateX(-300px)}to{transform:translateX(1400px)}}
+@keyframes flap{from{transform:rotate(14deg)}to{transform:rotate(-26deg)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes glow{from{opacity:.55}to{opacity:.95}}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <p class="lead">The Dobbins family Christmas Eve</p>
+      <h1>Lunch with the twins, <span class="names">Betty &amp; Marilyn</span></h1>
+    </div>
+    <div class="quick">
+      <strong>Thursday, Dec 24 at noon</strong>
+      <span>Mary Jo McGuire’s, 2251 N. Lincoln Ave., Chicago</span>
+    </div>
+  </div>
+</header>
+
+<div class="fig" aria-label="Illustration of Mary Jo McGuire’s on Lincoln Avenue at night, covered in Christmas lights, with Santa, the L train, the Chicago skyline and the twins’ stroller">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030820"/><stop offset=".45" stop-color="#101f55"/><stop offset=".72" stop-color="#2b2f72"/><stop offset="1" stop-color="#6a3d78"/></linearGradient>
+      <linearGradient id="cityglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f6e" stop-opacity="0"/><stop offset="1" stop-color="#ffb07a" stop-opacity=".45"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4688"/><stop offset="1" stop-color="#4b4b8c"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a5c"/><stop offset="1" stop-color="#121a3c"/></linearGradient>
+      <linearGradient id="hancock" x1="0" x2="1"><stop offset="0" stop-color="#121a3c"/><stop offset=".5" stop-color="#22306a"/><stop offset="1" stop-color="#121a3c"/></linearGradient>
+      <pattern id="win" width="12" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="4" height="6" fill="#ffd98a" opacity=".55"/></pattern>
+      <pattern id="win2" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="4" height="6" fill="#ffe7b0" opacity=".35"/><rect x="10" y="12" width="3" height="5" fill="#ffd98a" opacity=".6"/></pattern>
+      <pattern id="awnR" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#c8102e"/><rect x="12" width="12" height="10" fill="#fffaf3"/></pattern>
+      <pattern id="awnG" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#1f7a52"/><rect x="12" width="12" height="10" fill="#fffaf3"/></pattern>
+      <radialGradient id="pool"><stop offset="0" stop-color="#ffc46b" stop-opacity=".55"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vignette" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+      <radialGradient id="moonglow"><stop offset="0" stop-color="#fff3d6" stop-opacity=".45"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a1"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient>
+      <radialGradient id="lamp"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+      <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#eeede8"/><path d="M0,.5H40M0,10.5H40M20,0V10M.5,10V20" stroke="#d3d0c6" stroke-width="1.4"/></pattern>
+      <pattern id="redbrick" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#7a3428"/><path d="M0,.5H36M0,9.5H36M18,0V9M.5,9V18" stroke="#5e261d" stroke-width="1.4"/></pattern>
+      <pattern id="wood" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#8b5a2b"/><path d="M0,4 q15,-3 30,0 t30,0 M0,9 q15,2 30,0 t30,0" stroke="#a8723d" stroke-width="1.5" fill="none"/></pattern>
+      <path id="arcTop" d="M462,470 A58,58 0 0 1 578,470"/>
+      <path id="arcBot" d="M456,470 A64,64 0 0 0 584,470"/>
+      <g id="wreath"><circle r="16" fill="none" stroke="#1f7a52" stroke-width="8"/><circle r="16" fill="none" stroke="#2e9a68" stroke-width="3" stroke-dasharray="2 5"/><path d="M-8,10 l8,-6 8,6 -4,10 -4,-6 -4,6z" fill="#c8102e"/><circle cy="4" r="3" fill="#c8102e"/></g>
+      <g id="cstar"><path d="M0,-7 L2,-3.5 6,-3.5 4,0 6,3.5 2,3.5 0,7 -2,3.5 -6,3.5 -4,0 -6,-3.5 -2,-3.5Z" fill="#e4002b"/></g>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <g class="clouds" opacity=".5"><ellipse cx="300" cy="120" rx="220" ry="18" fill="#3a4a8c"/><ellipse cx="380" cy="104" rx="120" ry="14" fill="#44559a"/><ellipse cx="1000" cy="200" rx="260" ry="16" fill="#3a4a8c"/><ellipse cx="900" cy="186" rx="110" ry="12" fill="#44559a"/><ellipse cx="1500" cy="290" rx="200" ry="14" fill="#3a4a8c"/></g>
+    <circle cx="1330" cy="150" r="150" fill="url(#moonglow)"/>
+    <circle cx="1330" cy="150" r="62" fill="#fff3d6"/>
+    <circle cx="1310" cy="135" r="10" fill="#efe0bd"/><circle cx="1350" cy="170" r="14" fill="#efe0bd"/><circle cx="1345" cy="125" r="6" fill="#efe0bd"/>
+
+    <!-- Santa's sleigh -->
+    <g class="sleigh"><g class="bob" transform="translate(0,160) scale(1.1)">
+      <g id="deer"></g>
+      <path d="M40,0 C120,-10 200,-6 270,0" stroke="#d9b45a" stroke-width="1.6" fill="none"/>
+      <path d="M270,-10 Q262,24 300,26 H368 Q392,26 396,6 L380,-14 Q372,6 350,6 H298 Q286,6 284,-10Z" fill="#c8102e"/>
+      <path d="M290,30 H380 Q400,30 404,18" stroke="#f3c94f" stroke-width="4" fill="none"/>
+      <rect x="300" y="-24" width="30" height="22" rx="4" fill="#6b3d1f"/><rect x="312" y="-24" width="6" height="22" fill="#f3c94f"/>
+      <circle cx="350" cy="-14" r="14" fill="#c8102e"/>
+      <circle cx="350" cy="-34" r="10" fill="#f6d2b8"/>
+      <path d="M340,-32 Q350,-14 360,-32Z" fill="#fffaf3"/>
+      <path d="M341,-40 Q352,-62 366,-48 L360,-40Z" fill="#c8102e"/><circle cx="367" cy="-48" r="4" fill="#fffaf3"/>
+      <path class="wave" d="M360,-18 L378,-36" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/>
+    </g></g>
+
+    <!-- Chicago skyline -->
+    <rect x="0" y="430" width="1600" height="250" fill="url(#cityglow)"/>
+    <g id="farline"></g>
+    <g id="nearline"></g>
+    <path d="M232,680 V340 H246 V292 H258 V252 H342 V312 H356 V372 H368 V680Z" fill="url(#near)"/>
+    <path d="M232,680 V340 H246 V292 H258 V252 H342 V312 H356 V372 H368 V680Z" fill="url(#win)"/>
+    <path d="M258,252 V680 M300,252 V680 M342,312 V680 M246,292 V680" stroke="#0d1430" stroke-width="2"/>
+    <path d="M285,252 V170 M315,252 V176" stroke="#1d2a5c" stroke-width="5"/>
+    <path d="M1176,680 L1194,272 H1250 L1268,680Z" fill="url(#hancock)"/>
+    <path d="M1176,680 L1194,272 H1250 L1268,680Z" fill="url(#win2)"/>
+    <path d="M1184,660 L1258,540 M1260,660 L1186,540 M1188,540 L1254,420 M1256,540 L1190,420 M1192,420 L1250,300 M1252,420 L1194,300" stroke="#3a4e94" stroke-width="3"/>
+    <rect x="1194" y="262" width="56" height="12" fill="#0d1430"/>
+    <path d="M1208,262 V186 M1236,262 V192" stroke="#1d2a5c" stroke-width="5"/>
+    <circle class="red-blink" cx="285" cy="170" r="4" fill="#ff3b55"/><circle class="red-blink" cx="315" cy="176" r="4" fill="#ff3b55"/>
+    <circle class="red-blink" cx="1208" cy="186" r="4" fill="#ff3b55"/><circle class="red-blink" cx="1236" cy="192" r="4" fill="#ff3b55"/>
+    <!-- Navy Pier style wheel -->
+    <g transform="translate(1470,500)">
+      <path d="M-50,170 L0,0 L50,170" stroke="#2b4680" stroke-width="8" fill="none"/>
+      <g class="wheel"><circle r="96" fill="none" stroke="#2b4680" stroke-width="6"/><g id="spokes"></g></g>
+    </g>
+
+    <!-- holiday L train on the elevated track -->
+    <g class="train" id="train"></g>
+    <rect x="0" y="440" width="1600" height="16" fill="#2a2f3a"/>
+    <path id="truss" d="" stroke="#2a2f3a" stroke-width="5" fill="none"/>
+
+    <!-- neighbours -->
+    <rect x="110" y="480" width="450" height="300" fill="url(#redbrick)"/>
+    <rect x="102" y="470" width="466" height="14" fill="#3b1a14"/>
+    <rect x="1040" y="500" width="490" height="280" fill="url(#redbrick)"/>
+    <rect x="1032" y="490" width="506" height="14" fill="#3b1a14"/>
+    <g id="nwin"></g>
+
+    <!-- Mary Jo's -->
+    <rect x="560" y="400" width="480" height="380" fill="url(#brick)"/>
+    <rect x="548" y="390" width="504" height="18" fill="#1b1b1b"/>
+    <g id="mjwin"></g>
+    <rect x="546" y="556" width="508" height="20" fill="#121212"/>
+    <rect x="580" y="592" width="180" height="168" fill="#1b1b1b"/><rect x="588" y="600" width="164" height="152" fill="url(#warm)"/>
+    <rect x="840" y="592" width="180" height="168" fill="#1b1b1b"/><rect x="848" y="600" width="164" height="152" fill="url(#warm)"/>
+    <!-- inside: tree, bar, people -->
+    <path d="M670,612 L712,700 H628Z M670,640 L720,740 H620Z" fill="#1f7a52"/><rect x="664" y="740" width="12" height="12" fill="#6b3d1f"/>
+    <g id="insidelights"></g>
+    <path d="M610,612 L670,612" stroke="#1f7a52" stroke-width="0"/>
+    <g fill="#b2582a" opacity=".55"><circle cx="880" cy="680" r="14"/><path d="M860,752 Q880,694 900,752Z"/><circle cx="930" cy="676" r="15"/><path d="M908,752 Q930,690 952,752Z"/><circle cx="980" cy="684" r="13"/><path d="M962,752 Q980,700 998,752Z"/></g>
+    <rect x="848" y="722" width="164" height="30" fill="#5b2e18" opacity=".8"/>
+    <rect x="770" y="590" width="60" height="190" fill="#141414"/><rect x="780" y="602" width="40" height="110" fill="url(#warm)" opacity=".85"/>
+    <use href="#wreath" x="800" y="640"/>
+    <circle cx="822" cy="700" r="3" fill="#f3c94f"/>
+    <rect x="776" y="776" width="48" height="6" fill="#2a2a2a"/>
+    <!-- garland over the canopy -->
+    <path d="M552,580 Q615,610 678,580 T804,580 T930,580 T1050,580" fill="none" stroke="#1f7a52" stroke-width="12" stroke-linecap="round"/>
+    <path d="M552,580 Q615,610 678,580 T804,580 T930,580 T1050,580" fill="none" stroke="#2e9a68" stroke-width="5" stroke-dasharray="2 6"/>
+    <g fill="#c8102e"><circle cx="678" cy="582" r="8"/><circle cx="804" cy="582" r="8"/><circle cx="930" cy="582" r="8"/></g>
+
+    <!-- inflatable Santa on the roof -->
+    <g class="inflate tap" data-c="#c8102e">
+      <path d="M760,392 L740,330 M840,392 L862,330" stroke="#555" stroke-width="1.5"/>
+      <ellipse cx="800" cy="330" rx="62" ry="64" fill="#c8102e"/>
+      <ellipse cx="780" cy="312" rx="20" ry="30" fill="#e0233f"/>
+      <rect x="738" y="336" width="124" height="16" fill="#1b1b1b"/><rect x="788" y="332" width="24" height="24" rx="3" fill="none" stroke="#f3c94f" stroke-width="5"/>
+      <path d="M766,276 Q800,322 834,276 Q834,250 800,250 Q766,250 766,276Z" fill="#fffaf3"/>
+      <circle cx="800" cy="240" r="32" fill="#f6d2b8"/>
+      <path d="M772,248 Q800,300 828,248 Q816,262 800,262 Q784,262 772,248Z" fill="#fffaf3"/>
+      <circle cx="790" cy="234" r="3.5" fill="#1b1b1b"/><circle cx="810" cy="234" r="3.5" fill="#1b1b1b"/><circle cx="800" cy="245" r="6" fill="#e88b8b"/>
+      <path d="M768,222 Q790,170 846,190 L836,214 Q800,204 768,222Z" fill="#c8102e"/><circle cx="848" cy="190" r="10" fill="#fffaf3"/>
+      <rect x="764" y="214" width="74" height="14" rx="7" fill="#fffaf3"/>
+      <path class="wave" d="M856,316 L896,276" stroke="#c8102e" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="900" cy="270" r="12" fill="#fffaf3"/>
+      <path d="M744,316 L716,350" stroke="#c8102e" stroke-width="20" stroke-linecap="round"/><circle cx="712" cy="356" r="12" fill="#fffaf3"/>
+    </g>
+
+    <g id="snowcaps" fill="#fffaf3"></g>
+    <!-- every edge outlined in bulbs -->
+    <g id="bulbs"></g>
+
+    <!-- the round green sign -->
+    <path d="M560,470 H580 M560,440 L596,440" stroke="#1b1b1b" stroke-width="6"/>
+    <g class="tap" data-c="#1f5a3c">
+      <circle cx="520" cy="470" r="84" fill="#141414"/>
+      <circle cx="520" cy="470" r="78" fill="#1f5a3c"/>
+      <circle cx="520" cy="470" r="44" fill="#fffaf3" stroke="#141414" stroke-width="3"/>
+      <text font-family="UnifrakturMaguntia, serif" font-size="19" fill="#fffaf3"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Mary Jo McGuire’s</textPath></text>
+      <text font-family="UnifrakturMaguntia, serif" font-size="22" fill="#fffaf3"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">Chicago</textPath></text>
+      <use href="#wreath" x="520" y="466" transform="translate(520 466) scale(1.5) translate(-520 -466)"/>
+      <g fill="#fffaf3"><circle cx="452" cy="466" r="4"/><circle cx="458" cy="460" r="4"/><circle cx="458" cy="472" r="4"/><circle cx="588" cy="466" r="4"/><circle cx="582" cy="460" r="4"/><circle cx="582" cy="472" r="4"/></g>
+    </g>
+
+
+    <!-- lamp post with Chicago flag -->
+    <ellipse cx="330" cy="560" rx="80" ry="80" fill="url(#lamp)" class="glow"/>
+    <rect x="325" y="560" width="10" height="222" fill="#1f2630"/>
+    <path d="M318,560 H342 L336,530 H324Z" fill="#1f2630"/><rect x="322" y="540" width="16" height="20" fill="#ffe9a3"/>
+    <path d="M335,590 H410" stroke="#1f2630" stroke-width="5"/>
+    <rect x="340" y="594" width="66" height="44" fill="#fffaf3"/>
+    <rect x="340" y="601" width="66" height="6" fill="#41b6e6"/><rect x="340" y="625" width="66" height="6" fill="#41b6e6"/>
+    <g id="flagstars"></g>
+    <use href="#wreath" x="330" y="676"/>
+
+    <!-- snowman -->
+    <g transform="translate(200,0)">
+      <circle cx="0" cy="752" r="32" fill="#fffaf3"/><circle cx="0" cy="702" r="23" fill="#fffaf3"/><circle cx="0" cy="666" r="16" fill="#fffaf3"/>
+      <path d="M-16,680 H16 L22,700 L12,700 L8,688 H-16Z" fill="#c8102e"/>
+      <rect x="-14" y="636" width="28" height="18" fill="#1b1b1b"/><rect x="-20" y="652" width="40" height="5" fill="#1b1b1b"/>
+      <path d="M0,666 L18,670 L0,672Z" fill="#f08a24"/><circle cx="-5" cy="662" r="2" fill="#1b1b1b"/><circle cx="6" cy="662" r="2" fill="#1b1b1b"/>
+      <path d="M-22,700 L-50,680 M22,700 L48,684" stroke="#6b3d1f" stroke-width="3"/>
+    </g>
+
+    <!-- sidewalk, street, snow -->
+    <rect x="0" y="780" width="1600" height="22" fill="#b9bfc9"/>
+    <rect x="0" y="802" width="1600" height="98" fill="#161b29"/>
+    <path d="M0,856 H1600" stroke="#f3c94f" stroke-width="4" stroke-dasharray="46 40"/>
+    <ellipse cx="670" cy="826" rx="150" ry="16" fill="url(#pool)"/><ellipse cx="930" cy="826" rx="150" ry="16" fill="url(#pool)"/><ellipse cx="330" cy="822" rx="80" ry="12" fill="url(#pool)"/><ellipse cx="800" cy="790" rx="320" ry="14" fill="url(#pool)"/>
+    <path d="M0,792 Q40,770 90,788 Q140,772 190,790 Q250,770 300,792 L300,802 H0Z M1440,792 Q1490,772 1540,790 Q1570,776 1600,786 V802 H1440Z" fill="#fffaf3"/>
+
+    <!-- extension-cord tangle -->
+    <path d="M1036,770 C1060,800 1000,800 1020,786 C1040,770 1070,800 1050,800 C1030,800 1060,770 1080,792 L1110,796" stroke="#2a8f3e" stroke-width="4" fill="none"/>
+    <path d="M1030,760 C1010,800 1060,796 1040,784 C1020,772 990,800 1012,798 L1090,800" stroke="#c8102e" stroke-width="4" fill="none"/>
+    <rect x="1086" y="790" width="40" height="12" rx="3" fill="#e8e4da"/><circle cx="1096" cy="796" r="2" fill="#1b1b1b"/><circle cx="1106" cy="796" r="2" fill="#1b1b1b"/><circle cx="1116" cy="796" r="2" fill="#1b1b1b"/>
+
+    <!-- wood-panel wagon hauling a much-too-big tree -->
+    <g transform="translate(0,6)">
+      <path d="M1080,640 L1480,628 L1490,654 L1074,664Z" fill="#1f7a52"/>
+      <path d="M1074,664 L1060,646 L1090,650 L1080,630 L1110,640 L1112,618 L1140,636 L1150,612 L1176,632 L1196,608 L1214,630 L1240,604 L1258,628 L1290,606 L1302,628 L1336,608 L1344,630 L1378,612 L1384,632 L1420,616 L1424,636 L1460,622 L1490,654Z" fill="#17643f"/>
+      <rect x="1484" y="636" width="24" height="12" fill="#6b3d1f"/>
+      <g class="squirrel"><g transform="translate(1250,606)"><circle r="12" fill="#8b5a2b"/><path d="M-10,-8 L-12,-18 L-4,-10Z M10,-8 L12,-18 L4,-10Z" fill="#8b5a2b"/><circle cx="-4" cy="-2" r="2.6" fill="#1b1b1b"/><circle cx="4" cy="-2" r="2.6" fill="#1b1b1b"/><circle cy="4" r="2" fill="#3b1a14"/></g></g>
+      <path d="M1170,660 V690 M1340,656 V690" stroke="#d9c9a3" stroke-width="3"/>
+      <path d="M1150,690 L1180,664 H1370 L1396,690Z" fill="#d6cfb8"/>
+      <path d="M1186,670 H1260 V690 H1166Z M1272,670 H1366 L1386,690 H1272Z" fill="#8fb4d9"/>
+      <rect x="1080" y="690" width="340" height="70" rx="12" fill="#d6cfb8"/>
+      <rect x="1096" y="704" width="310" height="34" rx="4" fill="url(#wood)"/>
+      <rect x="1074" y="736" width="352" height="10" rx="5" fill="#9aa3ad"/>
+      <circle cx="1150" cy="768" r="24" fill="#1b1b1b"/><circle cx="1150" cy="768" r="10" fill="#9aa3ad"/>
+      <circle cx="1350" cy="768" r="24" fill="#1b1b1b"/><circle cx="1350" cy="768" r="10" fill="#9aa3ad"/>
+      <rect x="1404" y="700" width="16" height="10" fill="#ffe9a3"/>
+    </g>
+
+    <!-- twin stroller with B and M balloons -->
+    <g class="tap" data-c="#f7c9d2">
+      <path d="M618,730 L600,660" stroke="#5e5e5e" stroke-width="2"/>
+      <g class="balloon"><path d="M600,660 Q590,620 584,600" stroke="#ddd" stroke-width="1.5" fill="none"/><ellipse cx="582" cy="574" rx="24" ry="30" fill="#f7c9d2"/><text x="582" y="584" text-anchor="middle" font-family="DM Serif Display, serif" font-size="28" fill="#8f0b21">B</text></g>
+      <g class="balloon balloon2"><path d="M600,660 Q614,624 630,606" stroke="#ddd" stroke-width="1.5" fill="none"/><ellipse cx="634" cy="580" rx="24" ry="30" fill="#c8102e"/><text x="634" y="590" text-anchor="middle" font-family="DM Serif Display, serif" font-size="28" fill="#fffaf3">M</text></g>
+      <path d="M612,700 L630,730 H760 L770,700" stroke="#2a2a2a" stroke-width="5" fill="none"/>
+      <path d="M600,680 L626,730" stroke="#2a2a2a" stroke-width="5"/>
+      <rect x="636" y="700" width="60" height="32" rx="8" fill="#f7c9d2"/><rect x="700" y="700" width="62" height="32" rx="8" fill="#c8102e"/>
+      <path d="M636,704 Q640,660 690,662 L690,704Z" fill="#e79fb0"/><path d="M700,704 Q704,660 756,662 L756,704Z" fill="#a3142f"/>
+      <circle cx="676" cy="700" r="12" fill="#f6d2b8"/><circle cx="740" cy="700" r="12" fill="#f1c6a7"/>
+      <path d="M664,694 Q676,672 690,690Z" fill="#c8102e"/><circle cx="690" cy="690" r="3.5" fill="#fffaf3"/>
+      <path d="M728,694 Q740,672 754,690Z" fill="#c8102e"/><circle cx="754" cy="690" r="3.5" fill="#fffaf3"/>
+      <path d="M671,702 q2,2 4,0 M679,702 q2,2 4,0 M735,702 q2,2 4,0 M743,702 q2,2 4,0" stroke="#5a3a2e" stroke-width="1.4" fill="none"/>
+      <circle cx="646" cy="764" r="15" fill="#1b1b1b"/><circle cx="646" cy="764" r="6" fill="#9aa3ad"/>
+      <circle cx="750" cy="764" r="15" fill="#1b1b1b"/><circle cx="750" cy="764" r="6" fill="#9aa3ad"/>
+      <path d="M646,764 L660,732 M750,764 L740,732" stroke="#2a2a2a" stroke-width="4"/>
+    </g>
+    <rect width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
+  </svg>
+</div>
+
+<div class="marquee" aria-label="Thursday, December 24 at noon, Mary Jo McGuire’s, 2251 N. Lincoln Ave.">
+  <div class="track" id="track" aria-hidden="true"></div>
+</div>
+
+<main>
+  <section class="band details">
+    <div class="wrap">
+      <div>
+        <p class="lead">Everyone is invited</p>
+        <h2>Come meet <em>Betty</em> and <em>Marilyn</em></h2>
+        <p class="sub">The Dobbins family is gathering for Christmas Eve lunch to celebrate the twins’ very first Christmas. Come say hello, bring your best baby voice, and stay for lunch.</p>
+      </div>
+      <div class="frame">
+        <aside class="ticket">
+          <svg class="bow" viewBox="0 0 84 56" aria-hidden="true"><path d="M42,28 C20,0 0,6 4,22 C8,40 30,34 42,28Z M42,28 C64,0 84,6 80,22 C76,40 54,34 42,28Z" fill="#c8102e" stroke="#8f0b21" stroke-width="2"/><path d="M38,30 L26,56 L34,52 L40,56Z M46,30 L58,56 L50,52 L44,56Z" fill="#a3142f"/><circle cx="42" cy="28" r="8" fill="#f3c94f"/></svg>
+          <dl>
+            <div><dt>When</dt><dd><strong>Thursday, December 24</strong>Christmas Eve lunch at 12:00 noon</dd></div>
+            <div><dt>Where</dt><dd><strong>Mary Jo McGuire’s</strong>2251 N. Lincoln Ave., Lincoln Park, Chicago</dd></div>
+          </dl>
+          <p class="all"><b>Everyone is invited.</b> Every Dobbins, every generation: grandparents, aunts, uncles, cousins and the whole crew.</p>
+          <p class="count" id="count"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band twins">
+    <div class="wrap">
+      <div>
+        <p class="lead">Triple the cheer</p>
+        <h2>Three new stockings on the mantel</h2>
+        <p class="sub">This year the family tree grew three new branches. Betty, Marilyn and Rocco are all celebrating their very first Christmas, and they’d love to meet every one of you.</p>
+        <ul class="pairs">
+          <li><b>3</b>first Christmases</li>
+          <li><b>3</b>new stockings</li>
+          <li><b>6</b>tiny mittens</li>
+          <li><b>1</b>very big family</li>
+        </ul>
+      </div>
+      <div class="twinfig" aria-hidden="true">
+        <svg viewBox="0 0 640 460" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="ornRed" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#ff6e83"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#6d0718"/></radialGradient>
+            <radialGradient id="ornPink" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#fff4f6"/><stop offset=".55" stop-color="#f7c9d2"/><stop offset="1" stop-color="#d98d9c"/></radialGradient>
+            <radialGradient id="ornGreen" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#9ff0c0"/><stop offset=".55" stop-color="#1f8a5a"/><stop offset="1" stop-color="#0a3d28"/></radialGradient>
+            <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#a87a1c"/><stop offset=".5" stop-color="#ffe9a3"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+          </defs>
+          <path d="M0,40 Q320,110 640,40" stroke="#fffaf3" stroke-width="2" fill="none"/>
+          <g id="onesies"></g>
+          <path d="M0,170 Q320,220 640,160" stroke="#4a2c1a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g id="bough2"></g>
+          <g id="orns"></g>
+          <g class="stork"><g class="bob" transform="translate(0,130) scale(.7)">
+            <path d="M112,-14 L114,46" stroke="#e8ddd0" stroke-width="2"/>
+            <g transform="translate(114,62)"><path d="M-34,-8 Q0,-30 34,-8 Q40,22 0,30 Q-40,22 -34,-8Z" fill="#f7c9d2"/><circle cx="-12" cy="2" r="11" fill="#f6d2b8"/><circle cx="12" cy="2" r="11" fill="#f1c6a7"/><path d="M-16,1 q2,2 4,0 M-10,1 q2,2 4,0 M8,1 q2,2 4,0 M14,1 q2,2 4,0" stroke="#5a3a2e" stroke-width="1.6" fill="none"/></g>
+            <path d="M-40,2 L-96,12 M-36,8 L-92,22" stroke="#f08a24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-40,-6 L-70,-14 L-66,6Z" fill="#1d1d1d"/>
+            <ellipse cx="0" cy="0" rx="48" ry="20" fill="#fffaf3"/>
+            <path d="M34,-8 Q56,-30 74,-22" stroke="#fffaf3" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <circle cx="78" cy="-22" r="11" fill="#fffaf3"/><circle cx="82" cy="-25" r="2" fill="#1d1d1d"/>
+            <path d="M86,-26 L130,-14 L86,-17Z" fill="#f08a24"/>
+            <path d="M68,-30 Q80,-62 104,-58 Q92,-44 90,-30Z" fill="#c8102e"/><rect x="64" y="-34" width="30" height="8" rx="4" fill="#fffaf3"/><circle cx="105" cy="-58" r="6" fill="#fffaf3"/>
+            <path class="wing" d="M-14,-8 C-26,-78 34,-104 70,-70 C46,-58 22,-34 12,-8Z" fill="#fffaf3"/>
+          </g></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band nice">
+    <div class="wrap">
+      <div>
+        <p class="lead">Checked twice</p>
+        <h2>Santa already made his list</h2>
+        <p class="sub">Santa checked it twice and the verdict is in. Betty and Marilyn have been keeping the whole house up at 3 a.m., so the twins are officially on the naughty list. Rocco is still on the nice list. For now.</p>
+      </div>
+      <div class="scroll">
+        <svg class="hat" viewBox="0 0 110 80" aria-hidden="true"><path d="M10,66 Q30,10 90,14 Q70,30 84,58Z" fill="#c8102e"/><rect x="2" y="58" width="92" height="18" rx="9" fill="#fffaf3"/><circle cx="92" cy="14" r="10" fill="#fffaf3"/></svg>
+        <h3>The Nice List</h3>
+        <ol>
+          <li><span>Betty Dobbins</span><span class="stamp naughty">NAUGHTY</span></li>
+          <li><span>Marilyn Dobbins</span><span class="stamp naughty">NAUGHTY</span></li>
+          <li><span>Rocco</span><span class="stamp">NICE</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="foot">Merry Christmas from Mikie, Bo, Betty and Marilyn</p>
+
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let s = 11;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const $ = id => document.getElementById(id);
+  const q = (a,b,c,u) => (1-u)**2*a + 2*(1-u)*u*b + u*u*c;
+  const COLS = ['#ff3b55','#f3c94f','#7fe0a8','#6fc3ff','#f7c9d2','#ffffff'];
+
+  $('track').innerHTML = '<span>Christmas Eve Lunch<i>★</i>Thursday, December 24<i>★</i>12:00 noon<i>★</i>Mary Jo McGuire’s<i>★</i>2251 N. Lincoln Ave.<i>★</i>Meet Betty &amp; Marilyn<i>★</i>Everyone is invited<i>★</i></span>'.repeat(4);
+
+  $('stars').innerHTML = Array.from({length:110}, () =>
+    `<circle class="star" style="animation-delay:-${(r()*2.2).toFixed(2)}s" cx="${(r()*1600).toFixed(0)}" cy="${(r()*420).toFixed(0)}" r="${(0.7+r()*1.6).toFixed(1)}" fill="#fffaf3"/>`).join('');
+
+  // reindeer team
+  let D = '';
+  for (let i = 0; i < 4; i++) {
+    const x = i*64, nose = i === 0 ? '#ff2a40' : '#3b1a14';
+    D += `<g transform="translate(${x},${i%2?-6:0})"><ellipse cx="0" cy="0" rx="24" ry="9" fill="#8b5a2b"/><path d="M18,-4 L30,-16" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="-18" r="7" fill="#8b5a2b"/><circle cx="39" cy="-17" r="3" fill="${nose}"/><path d="M28,-24 l-4,-12 m2,6 l-7,-3 M34,-24 l2,-12 m-1,6 l6,-4" stroke="#d9b45a" stroke-width="2" fill="none"/><path d="M-16,6 l-8,12 M-8,6 l-2,14 M10,6 l8,12 M16,6 l12,8" stroke="#8b5a2b" stroke-width="3"/></g>`;
+  }
+  D += '<circle cx="39" cy="-17" r="9" fill="#ff2a40" opacity=".35" class="red-blink"/>';
+  $('deer').innerHTML = D;
+
+  // skyline: a hazy far layer and a crisp near layer with setbacks and spires
+  const tower = (x, w, top, kind) => {
+    if (kind === 'set') return `M${x},680 V${top+44} H${x+6} V${top+18} H${x+12} V${top} H${x+w-12} V${top+18} H${x+w-6} V${top+44} H${x+w} V680Z`;
+    if (kind === 'spire') return `M${x},680 V${top} H${x+w/2-5} L${x+w/2},${top-56} L${x+w/2+5},${top} H${x+w} V680Z`;
+    if (kind === 'slant') return `M${x},680 V${top+30} L${x+w},${top} V680Z`;
+    return `M${x},680 V${top} H${x+8} V${top-10} H${x+w-8} V${top} H${x+w} V680Z`;
+  };
+  const FAR = [];
+  for (let x = -20, i = 0; x < 1620; i++) { const w = 34 + r()*46; FAR.push([x, w, 430 + r()*110, ['flat','set','spire','slant'][i%4]]); x += w - 6; }
+  $('farline').innerHTML = FAR.map(([x,w,t,k]) => `<path d="${tower(x,w,t,k)}" fill="url(#far)" opacity=".85"/>`).join('');
+  const NEAR = [[10,62,500,'flat'],[78,48,420,'spire'],[132,72,468,'set'],[372,46,400,'set'],[424,62,446,'flat'],[490,44,350,'spire'],[540,60,440,'flat'],[990,54,426,'set'],[1050,58,370,'spire'],[1114,56,454,'slant'],[1276,62,300,'set'],[1344,70,420,'flat'],[1420,40,456,'spire'],[1532,72,452,'set']];
+  $('nearline').innerHTML = NEAR.map(([x,w,t,k],i) => { const d = tower(x,w,t,k); return `<path d="${d}" fill="url(#near)"/><path d="${d}" fill="url(#${i%2?'win':'win2'})"/>`; }).join('');
+
+  // Ferris wheel spokes and lights
+  let SP = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i*Math.PI/8, x = Math.cos(a)*96, y = Math.sin(a)*96;
+    SP += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2b4680" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${COLS[i%COLS.length]}"/>`;
+  }
+  $('spokes').innerHTML = SP;
+
+  // L train with a Santa flatcar
+  let T = '';
+  const car = (x, lead) => {
+    let c = `<rect x="${x}" y="382" width="230" height="56" rx="8" fill="#b8c2cf"/><rect x="${x}" y="426" width="230" height="8" fill="#8b96a5"/>`;
+    for (let w = 0; w < 6; w++) c += `<rect x="${x+14+w*35}" y="392" width="26" height="22" rx="3" fill="#ffe3a1"/>`;
+    for (let b = 0; b < 16; b++) c += `<circle cx="${x+8+b*14.4}" cy="380" r="4" fill="${COLS[b%COLS.length]}"/>`;
+    c += `<path d="M${x+10},436 q10,10 20,0 M${x+200},436 q10,10 20,0" stroke="#333" stroke-width="6" fill="none"/>`;
+    if (lead) c += `<rect x="${x+214}" y="396" width="12" height="10" fill="#fffaf3"/><use href="#wreath" x="${x+200}" y="420" transform="translate(${x+200} 420) scale(.6) translate(${-x-200} -420)"/>`;
+    return c;
+  };
+  T += car(0) + car(240);
+  T += `<rect x="480" y="424" width="220" height="12" fill="#8b96a5"/>
+    <path d="M520,424 Q514,392 540,392 H640 Q662,392 668,410 L660,424Z" fill="#c8102e"/><path d="M528,404 H660" stroke="#f3c94f" stroke-width="4"/>
+    <circle cx="600" cy="378" r="18" fill="#c8102e"/><circle cx="600" cy="350" r="13" fill="#f6d2b8"/><path d="M587,352 Q600,374 613,352Z" fill="#fffaf3"/>
+    <path d="M588,342 Q600,316 618,330 L612,340Z" fill="#c8102e"/><circle cx="619" cy="330" r="4" fill="#fffaf3"/>
+    <path class="wave" d="M614,370 L634,346" stroke="#c8102e" stroke-width="8" stroke-linecap="round"/>
+    <rect x="490" y="404" width="20" height="20" fill="#f3c94f"/><rect x="672" y="406" width="22" height="18" fill="#7fe0a8"/>`;
+  T += car(710, true);
+  $('train').innerHTML = T;
+
+  // elevated track truss
+  let tr = 'M0,456';
+  for (let x = 0; x <= 1600; x += 40) tr += ` L${x+20},476 L${x+40},456`;
+  $('truss').setAttribute('d', tr);
+
+  // neighbours: arched upstairs windows, cornices, shopfronts with striped awnings
+  let NW = '<rect x="110" y="484" width="450" height="10" fill="#5e261d"/><rect x="1040" y="504" width="490" height="10" fill="#5e261d"/>';
+  for (let x = 120; x < 556; x += 22) NW += `<rect x="${x}" y="484" width="8" height="16" fill="#4a1d16"/>`;
+  for (let x = 1050; x < 1526; x += 22) NW += `<rect x="${x}" y="504" width="8" height="16" fill="#4a1d16"/>`;
+  const arch = (x, y, w, h) => `<path d="M${x-4},${y+h+4} V${y+w/2} A${w/2+4},${w/2+4} 0 0 1 ${x+w+4},${y+w/2} V${y+h+4}Z" fill="#e8dcc8"/><path d="M${x},${y+h} V${y+w/2} A${w/2},${w/2} 0 0 1 ${x+w},${y+w/2} V${y+h}Z" fill="url(#warm)" opacity="${(.6+r()*.4).toFixed(2)}"/><path d="M${x+w/2},${y+4} V${y+h} M${x},${y+h*.55} H${x+w}" stroke="#3b1a14" stroke-width="3"/><rect x="${x-8}" y="${y+h}" width="${w+16}" height="7" fill="#e8dcc8"/><use href="#wreath" x="${x+w/2}" y="${y+h*.55}"/>`;
+  [140,250,380].forEach(x => NW += arch(x, 516, 70, 96));
+  [1070,1190,1310,1430].forEach(x => NW += arch(x, 534, 70, 90));
+  const shop = (x, w, y, awn) => `<rect x="${x}" y="${y}" width="${w}" height="${780-y}" fill="#2a1410"/><rect x="${x+8}" y="${y+26}" width="${w-16}" height="${780-y-40}" fill="url(#warm)" opacity=".9"/><path d="M${x+w/2},${y+26} V${766}" stroke="#2a1410" stroke-width="4"/><path d="M${x-10},${y} H${x+w+10} L${x+w},${y+30} H${x}Z" fill="url(#${awn})"/>${Array.from({length:Math.round(w/16)}, (_, i) => `<circle cx="${x+8+i*16}" cy="${y+30}" r="8" fill="${awn==='awnR'?'#c8102e':'#1f7a52'}"/>`).join('')}`;
+  NW += shop(136, 168, 650, 'awnR') + shop(372, 168, 650, 'awnG') + shop(1066, 200, 660, 'awnG') + shop(1296, 210, 660, 'awnR');
+  $('nwin').innerHTML = NW;
+
+  // Mary Jo's upstairs windows
+  let MW = '';
+  [590,740,890].forEach(x => { MW += `<rect x="${x}" y="420" width="120" height="112" fill="#1b1b1b"/><rect x="${x+7}" y="427" width="106" height="98" fill="url(#warm)"/><path d="M${x+60},427 V525" stroke="#1b1b1b" stroke-width="5"/><use href="#wreath" x="${x+60}" y="470" transform="translate(${x+60} 470) scale(1.3) translate(${-x-60} -470)"/>`; });
+  $('mjwin').innerHTML = MW;
+
+  // snow on every ledge
+  const cap = (x1, x2, y, h = 8) => { let d = `M${x1},${y}`; for (let x = x1; x < x2; ) { const st = 14 + r()*18, nx = Math.min(x2, x+st); d += ` Q${((x+nx)/2).toFixed(1)},${(y-h*(.5+r()*.8)).toFixed(1)} ${nx.toFixed(1)},${y}`; x = nx; } return `<path d="${d} V${y+3} H${x1}Z"/>`; };
+  $('snowcaps').innerHTML = [cap(548,1052,390,10), cap(102,568,470,9), cap(1032,1538,490,9), cap(546,1054,556,7),
+    ...[590,740,890].map(x => cap(x-4,x+124,533,5)), cap(576,764,764,4), cap(836,1024,764,4)].join('');
+
+  // lights on the tree inside
+  $('insidelights').innerHTML = Array.from({length:18}, () => `<circle cx="${(640+r()*60).toFixed(0)}" cy="${(640+r()*90).toFixed(0)}" r="3" fill="${COLS[Math.floor(r()*COLS.length)]}"/>`).join('');
+
+  // Chicago flag stars
+  $('flagstars').innerHTML = [352,368,384,400].map(x => `<use href="#cstar" x="${x-4}" y="616" transform="translate(${x-4} 616) scale(.85) translate(${-x+4} -616)"/>`).join('');
+
+  // over-the-top bulbs on every edge: three groups that blink in turn
+  const groups = [[],[],[]];
+  let n = 0;
+  const line = (pts, step = 13) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1,y1] = pts[i], [x2,y2] = pts[i+1], len = Math.hypot(x2-x1, y2-y1), k = Math.max(1, Math.round(len/step));
+      for (let j = 0; j < k; j++) { const t = j/k, x = x1+(x2-x1)*t, y = y1+(y2-y1)*t, c = COLS[n%COLS.length];
+        groups[n%3].push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${c}" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${c}"/>`); n++; }
+    }
+  };
+  const curve = (x0,y0,cx,cy,x1,y1,k) => Array.from({length:k+1}, (_, i) => [q(x0,cx,x1,i/k), q(y0,cy,y1,i/k)]);
+  line([[548,388],[1052,388]]);
+  line([[556,392],[556,780]]); line([[1044,392],[1044,780]]);
+  [590,740,890].forEach(x => line([[x-4,416],[x+124,416],[x+124,536],[x-4,536],[x-4,416]], 12));
+  line([[546,578],[1054,578]], 11);
+  line([[576,588],[764,588],[764,764],[576,764],[576,588]], 14); line([[836,588],[1024,588],[1024,764],[836,764],[836,588]], 14);
+  line([[102,468],[430,468]]); line([[1032,488],[1538,488]]);
+  line([[110,472],[110,780]]); line([[1530,492],[1530,780]]);
+  line(curve(548,392,440,520,336,538,20), 14);
+  line(curve(1052,392,1150,470,1260,492,16), 14);
+  // a light string up to the inflatable's hand, Christmas-Vacation style
+  line([[1044,392],[1000,250],[900,270]], 14);
+  $('bulbs').innerHTML = groups.map((g,i) => `<g class="lt${i}">${g.join('')}</g>`).join('');
+
+  // twins band: onesies on a line, fir bough
+  const ones = [[60,'#f7c9d2','B'],[164,'#c8102e','M'],[268,'#1f8a5a','R'],[372,'#f7c9d2','B'],[476,'#c8102e','M'],[580,'#1f8a5a','R']];
+  $('onesies').innerHTML = ones.map(([x,c,l]) => { const y = q(40,110,40,x/640) ; const ink = c === '#f7c9d2' ? '#8f0b21' : '#fffaf3';
+    return `<g class="onesie"><path d="M${x-24},${y} L${x-40},${y+16} L${x-30},${y+28} L${x-20},${y+20} V${y+62} Q${x},${y+76} ${x+20},${y+62} V${y+20} L${x+30},${y+28} L${x+40},${y+16} L${x+24},${y} Q${x},${y+12} ${x-24},${y}Z" fill="${c}"/><text x="${x}" y="${y+54}" text-anchor="middle" font-family="DM Serif Display, serif" font-size="24" fill="${ink}">${l}</text><rect x="${x-26}" y="${y-6}" width="6" height="12" fill="#d9b45a"/><rect x="${x+20}" y="${y-6}" width="6" height="12" fill="#d9b45a"/></g>`; }).join('');
+  let B2 = '';
+  for (let i = 0; i <= 40; i++) { const t = i/40, x = q(0,320,640,t).toFixed(0), y = q(170,220,160,t).toFixed(0);
+    B2 += `<path d="M${x},${y} l-24,-12 M${x},${y} l-24,12" stroke="${['#0f5a3c','#1a7350','#13654a'][i%3]}" stroke-width="5" stroke-linecap="round" transform="rotate(${(-8+r()*16).toFixed(0)} ${x} ${y})"/>`; }
+  $('bough2').innerHTML = B2;
+  const ORN = [
+    {x:112, name:'Betty', g:'ornRed', band:'#f3c94f', ink:'#fffaf3', sub:'#ffd9de', c:'#c8102e', fs:46},
+    {x:320, name:'Marilyn', g:'ornPink', band:'#c8102e', ink:'#8f0b21', sub:'#a3142f', c:'#f7c9d2', fs:40},
+    {x:528, name:'Rocco', g:'ornGreen', band:'#f3c94f', ink:'#fffaf3', sub:'#d4f5e2', c:'#1f8a5a', fs:46}
+  ];
+  $('orns').innerHTML = ORN.map((o,i) => { const top = Math.round(q(170,220,160,o.x/640)), cy = top + 140, R = 86;
+    return `<g class="swing${i%2?' swing2':''}" style="transform-origin:${o.x}px ${top}px">
+      <line x1="${o.x}" y1="${top}" x2="${o.x}" y2="${cy-R-14}" stroke="#f3c94f" stroke-width="3"/>
+      <g class="orn" data-c="${o.c}">
+        <rect x="${o.x-17}" y="${cy-R-18}" width="34" height="20" rx="5" fill="url(#cap)"/>
+        <circle cx="${o.x}" cy="${cy}" r="${R}" fill="url(#${o.g})"/>
+        <path d="M${o.x-R+2},${cy-22} Q${o.x},${cy} ${o.x+R-2},${cy-22} L${o.x+R},${cy-6} Q${o.x},${cy+16} ${o.x-R},${cy-6}Z" fill="${o.band}"/>
+        <ellipse cx="${o.x-30}" cy="${cy-46}" rx="22" ry="12" fill="#fff" opacity=".3" transform="rotate(-30 ${o.x-30} ${cy-46})"/>
+        <text x="${o.x}" y="${cy-30}" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="900" font-size="14" fill="${o.ink}">BABY’S FIRST</text>
+        <text x="${o.x}" y="${cy+42}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="${o.fs}" fill="${o.ink}">${o.name}</text>
+        <text x="${o.x}" y="${cy+66}" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="800" font-size="14" fill="${o.sub}">Christmas 2026</text>
+      </g></g>`; }).join('');
+
+  // canvas: snow, sparkle bursts, fireworks
+  const cv = $('fx'), cx = cv.getContext('2d');
+  let W = 0, H = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); };
+  size(); addEventListener('resize', size);
+  const flakes = Array.from({length:130}, () => ({x:Math.random()*W, y:Math.random()*H, r:.8+Math.random()*2.6, v:.4+Math.random()*1.2, p:Math.random()*6}));
+  const parts = [];
+  let running = false;
+  const burst = (x, y, n = 46, main, speed = 6) => {
+    const pal = ['#f3c94f','#ffe9a3','#ff3b55','#f7c9d2','#fffaf3','#7fe0a8', main || '#f3c94f'];
+    for (let i = 0; i < n; i++) { const a = Math.random()*Math.PI*2, sp = 1.5 + Math.random()*speed;
+      parts.push({x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 1.5, life:1, c:pal[i % pal.length], star:i%3===0, rot:Math.random()*6}); }
+    if (!running) frame();
+  };
+  const star = (x, y, rad, rot) => { cx.beginPath(); for (let i = 0; i < 10; i++) { const a = rot + i*Math.PI/5, rr = i%2 ? rad*.45 : rad; cx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } cx.closePath(); cx.fill(); };
+  function frame() {
+    running = true;
+    cx.clearRect(0,0,W,H);
+    cx.fillStyle = '#fffaf3';
+    for (const f of flakes) {
+      if (!calm) { f.y += f.v; f.p += .02; f.x += Math.sin(f.p)*.4; if (f.y > H+4) { f.y = -4; f.x = Math.random()*W; } }
+      cx.globalAlpha = .7; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
+    }
+    for (let i = parts.length-1; i >= 0; i--) {
+      const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .12; p.vx *= .98; p.life -= .014; p.rot += .1;
+      if (p.life <= 0) { parts.splice(i,1); continue; }
+      cx.globalAlpha = p.life; cx.fillStyle = p.c;
+      if (p.star) star(p.x, p.y, 7, p.rot); else { cx.beginPath(); cx.arc(p.x, p.y, 3.2, 0, 7); cx.fill(); }
+    }
+    cx.globalAlpha = 1;
+    if (!calm || parts.length) requestAnimationFrame(frame); else running = false;
+  }
+  frame();
+
+  document.addEventListener('pointerdown', e => {
+    if (!e.target.closest) return;
+    if (e.target.closest('button')) return;
+    const t = e.target.closest('.orn, .tap');
+    if (t) { t.classList.remove('spin'); void t.getBoundingClientRect(); if (t.classList.contains('orn')) t.classList.add('spin'); burst(e.clientX, e.clientY, 90, t.dataset.c, 8); }
+    else burst(e.clientX, e.clientY);
+  });
+
+  // countdown
+  const el = $('count');
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((new Date(2026, 11, 24) - today) / 86400000);
+  if (days > 1) el.innerHTML = `<b>${days}</b> days until Christmas Eve lunch`;
+  else if (days === 1) el.textContent = 'See you tomorrow at noon!';
+  else if (days === 0) el.textContent = 'It’s today! See you at noon.';
+  else el.hidden = true;
+}
+</script>
+</body>
+</html>
